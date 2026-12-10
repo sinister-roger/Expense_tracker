@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" type="module"></script>
+  </head>
+  <body>
+    <h1>Expense Tracker</h1>
+    <div>
+      <label for="income">Income</label>
+      <input type="text" id="income" name="income" placeholder="50,000" />
+    </div>
+    <div>
+      <label for="expense">Choose an expense</label>
+      <select name="expense" id="expense">
+        <option value="education">Education</option>
+        <option value="food">Food</option>
+        <option value="electricity_bil">Electricity bil</option>
+        <option value="water_bill">Water bill</option>
+      </select>
+    </div>
+    <div>
+      <label for="amount">amount</label>
+      <input type="text" id="amount" name="amount" placeholder="50" />
+    </div>
+    <div>
+        <button id="button_add">Add</button>
+    </div>
+  </body>
+</html>
