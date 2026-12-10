@@ -14,12 +14,15 @@
       <input type="text" id="income" name="income" placeholder="50,000" />
     </div>
     <div>
+      <button class="button_add_income">Add</button>
+    </div>
+    <div>
       <label for="expense">Choose an expense</label>
       <select name="expense" id="expense">
         <option value="education">Education</option>
         <option value="food">Food</option>
-        <option value="electricity_bil">Electricity bil</option>
-        <option value="water_bill">Water bill</option>
+        <option value="electricity bill">Electricity bil</option>
+        <option value="water bill">Water bill</option>
       </select>
     </div>
     <div>
@@ -27,7 +30,21 @@
       <input type="text" id="amount" name="amount" placeholder="50" />
     </div>
     <div>
-        <button id="button_add">Add</button>
+      <button id="button_add">Add</button>
     </div>
+    <table>
+      <caption>
+        Transaction History
+      </caption>
+      <thead>
+        <tr>
+          <td scope="col">Category</td>
+          <td scope="col">Amount</td>
+        </tr>
+      </thead>
+      <tbody class="transcation_history_body"></tbody>
+    </table>
+
+    <p class="income_para"></p>
   </body>
 </html>
