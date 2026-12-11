@@ -42,6 +42,7 @@ button_add.addEventListener("click", () => {
   const table_category = document.createElement("td");
   const table_amount = document.createElement("td");
   const button_cancle = document.createElement("button");
+  const button_edit = document.createElement("button");
 
   //show table content
   if (
@@ -55,10 +56,12 @@ button_add.addEventListener("click", () => {
   table_amount.textContent = Number(userAmount.value);
   userAmount.value = "";
   button_cancle.textContent = "Cancle";
+  button_edit.textContent = "Edit";
 
   //append table body
   const table_operation = document.createElement("td");
   table_operation.appendChild(button_cancle);
+  table_operation.appendChild(button_edit);
   transcation_history_body.appendChild(table_row);
   table_row.appendChild(table_category);
   table_row.appendChild(table_amount);
@@ -69,6 +72,40 @@ button_add.addEventListener("click", () => {
   button_cancle.addEventListener("click", () => {
     table_row.remove();
     calculateTotal();
+  });
+
+  //addEventListener for edit button
+  button_edit.addEventListener("click", () => {
+    const editExpense = document.createElement("select");
+
+    const option1 = document.createElement("option");
+    option1.value = "education";
+    option1.textContent = "Education";
+
+    const option2 = document.createElement("option");
+    option2.value = "food";
+    option2.textContent = "Food";
+
+    const option3 = document.createElement("option");
+    option3.value = "electricity bill";
+    option3.textContent = "Electricity bill";
+
+    const option4 = document.createElement("option");
+    option4.value = "water bill";
+    option4.textContent = "Water bill";
+
+    const editAmount = document.createElement("input");
+    
+    editExpense.append(option1, option2, option3, option4);
+
+    editExpense.value = table_category.textContent;
+    editAmount.value = table_amount.textContent;
+    
+    table_category.textContent = "";
+    table_amount.textContent = "";
+
+    table_category.appendChild(editExpense);
+    table_amount.appendChild(editAmount);
   });
 });
 
@@ -100,7 +137,7 @@ button_add_income.addEventListener("click", () => {
 const button_cancle_income = document.querySelector(".button_cancle_income");
 button_cancle_income.addEventListener("click", () => {
   userIncome.value = "";
-  income =0;
+  income = 0;
   incomePara.textContent = "INCOME: 0";
   calculateTotal();
 });
