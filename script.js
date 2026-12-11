@@ -44,7 +44,9 @@ button_add.addEventListener("click", () => {
   const button_cancle = document.createElement("button");
   const button_edit = document.createElement("button");
   const button_save = document.createElement("button");
+  const button_cancleEdit = document.createElement("button");
 
+  let userInput; 
   //show table content
   if (
     userAmount.value.trim() === "" ||
@@ -53,12 +55,17 @@ button_add.addEventListener("click", () => {
   ) {
     return;
   }
-  table_category.textContent = expense.value;
-  table_amount.textContent = Number(userAmount.value);
+  userInput = Number(userAmount.value);
+
+  const originalCategory =expense.value;
+
+  table_category.textContent = originalCategory;
+  table_amount.textContent = userInput;
   userAmount.value = "";
   button_cancle.textContent = "Cancle";
   button_edit.textContent = "Edit";
   button_save.textContent = "Save";
+  button_cancleEdit.textContent = "Cancel Edit";
 
   //append table body
   const table_operation = document.createElement("td");
@@ -101,7 +108,6 @@ button_add.addEventListener("click", () => {
 
   //addEventListener for edit button
   button_edit.addEventListener("click", () => {
-   
     //Get existing values
     editExpense.value = table_category.textContent;
     editAmount.value = Number(table_amount.textContent);
@@ -112,6 +118,9 @@ button_add.addEventListener("click", () => {
 
     //show save button
     table_operation.appendChild(button_save);
+
+    //show cancleedit button
+    table_operation.appendChild(button_cancleEdit);
     button_edit.disabled = true;
   });
   //addEventlistener for save button
@@ -126,6 +135,28 @@ button_add.addEventListener("click", () => {
     //update existing row
     table_category.textContent = editExpense.value;
     table_amount.textContent = editAmount.value;
+
+    //remove save button
+    button_save.remove();
+
+    //remvoe canceledit button
+    button_cancleEdit.remove();
+
+    //reset editing state
+    button_edit.disabled = false;
+
+    //recalcualte total and balance;
+    calculateTotal();
+  });
+  //addEventlistener for cancleEdit button
+  button_cancleEdit.addEventListener("click", () => {
+    
+    //reset the origin input
+    table_category.textContent = originalCategory;
+    table_amount.textContent = Number(userInput);
+
+    //remove cancleEdit button
+    button_cancleEdit.remove();
 
     //remove save button
     button_save.remove();
