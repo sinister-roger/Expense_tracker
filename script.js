@@ -42,11 +42,18 @@ button_add.addEventListener("click", () => {
   const table_category = document.createElement("td");
   const table_amount = document.createElement("td");
   const button_cancle = document.createElement("button");
+  button_cancle.classList.add("button_cancle")
+  
   const button_edit = document.createElement("button");
+  button_edit.classList.add("button_edit")
+  
   const button_save = document.createElement("button");
+  button_save.classList.add("button_save")
+  
   const button_cancleEdit = document.createElement("button");
+  button_cancleEdit.classList.add("button_cancleEdit")
 
-  let userInput; 
+  let userInput;
   //show table content
   if (
     userAmount.value.trim() === "" ||
@@ -57,7 +64,7 @@ button_add.addEventListener("click", () => {
   }
   userInput = Number(userAmount.value);
 
-  const originalCategory =expense.value;
+  const originalCategory = expense.value;
 
   table_category.textContent = originalCategory;
   table_amount.textContent = userInput;
@@ -69,6 +76,8 @@ button_add.addEventListener("click", () => {
 
   //append table body
   const table_operation = document.createElement("td");
+  table_operation.classList.add("table_operation");
+
   table_operation.appendChild(button_cancle);
   table_operation.appendChild(button_edit);
 
@@ -85,6 +94,7 @@ button_add.addEventListener("click", () => {
   });
 
   const editExpense = document.createElement("select");
+  editExpense.classList.add("editExpense");
 
   const option1 = document.createElement("option");
   option1.value = "education";
@@ -103,6 +113,7 @@ button_add.addEventListener("click", () => {
   option4.textContent = "Water bill";
 
   const editAmount = document.createElement("input");
+  editAmount.classList.add("editAmount"); 
 
   editExpense.append(option1, option2, option3, option4);
 
@@ -150,7 +161,6 @@ button_add.addEventListener("click", () => {
   });
   //addEventlistener for cancleEdit button
   button_cancleEdit.addEventListener("click", () => {
-    
     //reset the origin input
     table_category.textContent = originalCategory;
     table_amount.textContent = Number(userInput);

@@ -1,3 +1,217 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
 h1 {
-    color: green; 
+  text-align: center;
+  margin: 10px;
+}
+
+.income_bracket,
+.expense_bracket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  width: 300px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid black;
+  border-radius: 8px;
+}
+
+.income_bracket input {
+  padding: 8px;
+}
+
+.income_bracket button {
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.expense_bracket #expense,
+#amount {
+  padding: 8px 10px;
+  width: 225px;
+}
+#amount {
+  padding: 8px 10px;
+}
+#button_add {
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.main_bracket {
+  display: flex;
+  margin: 20px;
+}
+
+table {
+  background-color: #ffffff;
+  width: 70%;
+  max-width: 700px;
+  margin: 40px auto;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.table_caption {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 18px;
+  color: #222;
+  caption-side: top;
+}
+
+.transcation_history_header {
+  background-color: #263445;
+  color: white;
+}
+
+.transcation_history_header td {
+  padding: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.transcation_history_body td {
+  padding: 13px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  color: #333;
+}
+
+.transcation_history_body tr:nth-child(even) {
+  background-color: #fef6fa;
+}
+
+.transcation_history-body tr:hover {
+  background-color: #e8f0fe;
+}
+
+.transcation_history_footer {
+  background-color: #e9eef5;
+  font-weight: 700;
+}
+
+.transcation_history_footer td {
+  padding: 14px;
+  text-align: center;
+  border-top: 2px solid #263445;
+}
+
+.balance {
+  background-color: #e9eef5;
+  margin: 0px auto;
+  width: 70%;
+  text-align: center;
+  padding: 10px;
+}
+
+.income_para,
+.balance_para {
+  font-size: 22px;
+}
+
+.table_operation {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.button_cancle,
+.button_edit,
+.button_save,
+.button_cancleEdit {
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.editAmount {
+  /* background-color: red;  */
+  padding: 10px 10px;
+  width: 150px;
+}
+
+.editExpense {
+  padding: 10px 10px;
+  width: 150px;
 }

@@ -9,35 +9,43 @@
   </head>
   <body>
     <h1>Expense Tracker</h1>
-    <div>
-      <label for="income">Income</label>
-      <input type="text" id="income" name="income" placeholder="50,000" />
+    <div class="main_bracket">
+      <div class="income_bracket">
+        <div>
+          <label for="income">Income</label>
+          <input type="text" id="income" name="income" placeholder="60,000" />
+        </div>
+        <div>
+          <button class="button_add_income">Add</button>
+          <button class="button_cancle_income">Cancle</button>
+        </div>
+      </div>
+
+      <div class="expense_bracket">
+        <div>
+          <label for="expense">Choose an expense</label>
+          <select name="expense" id="expense">
+            <option value="education">Education</option>
+            <option value="food">Food</option>
+            <option value="electricity bill">Electricity bill</option>
+            <option value="water bill">Water bill</option>
+          </select>
+        </div>
+        <div>
+          <label for="amount">Amount</label>
+          <input type="text" id="amount" name="amount" placeholder="50" />
+        </div>
+        <div>
+          <button id="button_add">Add</button>
+        </div>
+      </div>
     </div>
-    <div>
-      <button class="button_add_income">Add</button>
-      <button class="button_cancle_income">Cancle</button>
-    </div>
-    <div>
-      <label for="expense">Choose an expense</label>
-      <select name="expense" id="expense">
-        <option value="education">Education</option>
-        <option value="food">Food</option>
-        <option value="electricity bill">Electricity bil</option>
-        <option value="water bill">Water bill</option>
-      </select>
-    </div>
-    <div>
-      <label for="amount">amount</label>
-      <input type="text" id="amount" name="amount" placeholder="50" />
-    </div>
-    <div>
-      <button id="button_add">Add</button>
-    </div>
+
     <table>
-      <caption>
+      <caption class="table_caption">
         Transaction History
       </caption>
-      <thead>
+      <thead class="transcation_history_header">
         <tr>
           <td scope="col">Category</td>
           <td scope="col">Amount</td>
@@ -47,7 +55,9 @@
       <tfoot class="transcation_history_footer"></tfoot>
     </table>
 
-    <p class="income_para"></p>
-    <p class="balance_para"></p>
+    <div class="balance">
+      <p class="income_para"></p>
+      <p class="balance_para"></p>
+    </div>
   </body>
 </html>
