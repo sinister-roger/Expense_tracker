@@ -10,8 +10,11 @@ const transcation_history_footer = document.querySelector(
 
 //create Dynamic footer
 const tableFooterRow = document.createElement("tr");
+
 const tableFooterTotalText = document.createElement("td");
 const tableFooterTotalValue = document.createElement("td");
+const tableFooterEmpty = document.createElement("td");
+tableFooterEmpty.classList.add("tableFooterEmpty");
 
 //show dynamic footer
 tableFooterTotalText.textContent = "TOTAL";
@@ -20,6 +23,7 @@ tableFooterTotalValue.textContent = "0";
 //append table footer
 tableFooterRow.appendChild(tableFooterTotalText);
 tableFooterRow.appendChild(tableFooterTotalValue);
+tableFooterRow.appendChild(tableFooterEmpty);
 transcation_history_footer.appendChild(tableFooterRow);
 
 function calculateTotal() {
@@ -42,16 +46,16 @@ button_add.addEventListener("click", () => {
   const table_category = document.createElement("td");
   const table_amount = document.createElement("td");
   const button_cancle = document.createElement("button");
-  button_cancle.classList.add("button_cancle")
-  
+  button_cancle.classList.add("button_cancle");
+
   const button_edit = document.createElement("button");
-  button_edit.classList.add("button_edit")
-  
+  button_edit.classList.add("button_edit");
+
   const button_save = document.createElement("button");
-  button_save.classList.add("button_save")
-  
+  button_save.classList.add("button_save");
+
   const button_cancleEdit = document.createElement("button");
-  button_cancleEdit.classList.add("button_cancleEdit")
+  button_cancleEdit.classList.add("button_cancleEdit");
 
   let userInput;
   //show table content
@@ -113,7 +117,7 @@ button_add.addEventListener("click", () => {
   option4.textContent = "Water bill";
 
   const editAmount = document.createElement("input");
-  editAmount.classList.add("editAmount"); 
+  editAmount.classList.add("editAmount");
 
   editExpense.append(option1, option2, option3, option4);
 
