@@ -64,7 +64,7 @@ button_add.addEventListener("click", () => {
   const table_operation = document.createElement("td");
   table_operation.appendChild(button_cancle);
   table_operation.appendChild(button_edit);
-  table_operation.appendChild(button_save);
+
   transcation_history_body.appendChild(table_row);
   table_row.appendChild(table_category);
   table_row.appendChild(table_amount);
@@ -112,16 +112,22 @@ button_add.addEventListener("click", () => {
       table_category.textContent = "";
       table_amount.textContent = "";
 
+      table_operation.appendChild(button_save);
       table_category.appendChild(editExpense);
       table_amount.appendChild(editAmount);
 
       //addEventlistener for save button
       button_save.addEventListener("click", () => {
-        if (editAmount.value.trim() === "" || Number.isNaN(Number(editAmount.value)) || editAmount.value <= 0) {
+        if (
+          editAmount.value.trim() === "" ||
+          Number.isNaN(Number(editAmount.value)) ||
+          Number(editAmount.value) <= 0
+        ) {
           return;
         } else {
           table_category.textContent = editExpense.value;
           table_amount.textContent = editAmount.value;
+          button_save.remove();
           isEditing = false;
           calculateTotal();
         }
