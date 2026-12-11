@@ -77,6 +77,7 @@ h6 {
 h1 {
   text-align: center;
   margin: 10px;
+  font-size: 2.5rem;
 }
 
 .income_bracket,
@@ -131,7 +132,7 @@ table {
 }
 
 .table_caption {
-  font-size: 22px;
+  font-size: 1.5rem;
   font-weight: 700;
   padding: 18px;
   color: #222;
@@ -177,15 +178,21 @@ table {
 
 .balance {
   background-color: #e9eef5;
-  margin: 0px auto;
   width: 70%;
+  max-width: 700px;
   text-align: center;
   padding: 10px;
+  margin: 40px auto;
+  border-collapse: collapse;
+  border-radius: 12px; 
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0, 0.1)
+
 }
 
 .income_para,
 .balance_para {
-  font-size: 22px;
+  font-size: 1.2rem;
 }
 
 .table_operation {
@@ -204,7 +211,6 @@ table {
 }
 
 .editAmount {
-  /* background-color: red;  */
   padding: 10px 10px;
   width: 150px;
 }
