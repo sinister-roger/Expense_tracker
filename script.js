@@ -100,6 +100,7 @@ button_add_income.addEventListener("click", () => {
 const button_cancle_income = document.querySelector(".button_cancle_income");
 button_cancle_income.addEventListener("click", () => {
   userIncome.value = "";
+  income =0;
   incomePara.textContent = "INCOME: 0";
   calculateTotal();
 });
