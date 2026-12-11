@@ -4,6 +4,36 @@ const transcation_history_body = document.querySelector(
 );
 const userAmount = document.querySelector("#amount");
 const expense = document.querySelector("#expense");
+const transcation_history_footer = document.querySelector(
+  ".transcation_history_footer",
+);
+
+//create Dynamic footer
+const tableFooterRow = document.createElement("tr");
+const tableFooterTotalText = document.createElement("td");
+const tableFooterTotalValue = document.createElement("td");
+
+//show dynamic footer
+tableFooterTotalText.textContent = "TOTAL";
+tableFooterTotalValue.textContent = "0";
+
+//append table footer
+tableFooterRow.appendChild(tableFooterTotalText);
+tableFooterRow.appendChild(tableFooterTotalValue);
+transcation_history_footer.appendChild(tableFooterRow);
+
+function calculateTotal() {
+  let total = 0;
+  const amounts = transcation_history_body.querySelectorAll("tr");
+
+  amounts.forEach((row) => {
+    total += Number(row.children[1].textContent);
+  });
+  tableFooterTotalValue.textContent = total;
+
+  let balance = income - total;
+  balancePara.textContent = "BALANCE:" + " " + Number(balance);
+}
 
 //Eventlistener for add button: Transaction history
 button_add.addEventListener("click", () => {
@@ -11,35 +41,65 @@ button_add.addEventListener("click", () => {
   const table_row = document.createElement("tr");
   const table_category = document.createElement("td");
   const table_amount = document.createElement("td");
+  const button_cancle = document.createElement("button");
 
   //show table content
   if (
     userAmount.value.trim() === "" ||
-    Number.isNaN(Number(userAmount.value))
+    Number.isNaN(Number(userAmount.value)) ||
+    Number(userAmount.value) <= 0
   ) {
     return;
   }
   table_category.textContent = expense.value;
-  table_amount.textContent = userAmount.value;
+  table_amount.textContent = Number(userAmount.value);
   userAmount.value = "";
+  button_cancle.textContent = "Cancle";
 
-  //append table
+  //append table body
+  const table_operation = document.createElement("td");
+  table_operation.appendChild(button_cancle);
   transcation_history_body.appendChild(table_row);
   table_row.appendChild(table_category);
   table_row.appendChild(table_amount);
+  table_row.appendChild(table_operation);
+
+  calculateTotal();
+  //addEventlistener for cancle button
+  button_cancle.addEventListener("click", () => {
+    table_row.remove();
+    calculateTotal();
+  });
 });
 
-//Eventlistener for add button: balance
+//connect value for income
 const incomePara = document.querySelector(".income_para");
+const balancePara = document.querySelector(".balance_para");
 const userIncome = document.querySelector("#income");
 const button_add_income = document.querySelector(".button_add_income");
 
+incomePara.textContent = "INCOME: 0";
+balancePara.textContent = "BALANCE: 0";
+
+let income = 0;
+//addEventListener for add button: income
 button_add_income.addEventListener("click", () => {
   if (
     userIncome.value.trim() === "" ||
-    Number.isNaN(Number(userIncome.value.trim()))
+    Number.isNaN(Number(userIncome.value)) ||
+    Number(userIncome.value) < 0
   ) {
     return;
   }
-  incomePara.textContent = userIncome.value;
+  income = Number(userIncome.value);
+  incomePara.textContent = "INCOME: " + income;
+  calculateTotal();
+});
+
+//addEventlistern for cancle button: income
+const button_cancle_income = document.querySelector(".button_cancle_income");
+button_cancle_income.addEventListener("click", () => {
+  userIncome.value = "";
+  incomePara.textContent = "INCOME: 0";
+  calculateTotal();
 });
