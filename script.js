@@ -100,39 +100,41 @@ button_add.addEventListener("click", () => {
   editExpense.append(option1, option2, option3, option4);
 
   //addEventListener for edit button
-  let isEditing = false;
   button_edit.addEventListener("click", () => {
-    if (isEditing === true) {
+   
+    //Get existing values
+    editExpense.value = table_category.textContent;
+    editAmount.value = Number(table_amount.textContent);
+
+    //replace existing text place with input element place
+    table_category.replaceChildren(editExpense);
+    table_amount.replaceChildren(editAmount);
+
+    //show save button
+    table_operation.appendChild(button_save);
+    button_edit.disabled = true;
+  });
+  //addEventlistener for save button
+  button_save.addEventListener("click", () => {
+    if (
+      editAmount.value.trim() === "" ||
+      Number.isNaN(Number(editAmount.value)) ||
+      Number(editAmount.value) <= 0
+    ) {
       return;
-    } else {
-      isEditing = true;
-      editExpense.value = table_category.textContent;
-      editAmount.value = Number(table_amount.textContent);
-
-      table_category.textContent = "";
-      table_amount.textContent = "";
-
-      table_operation.appendChild(button_save);
-      table_category.appendChild(editExpense);
-      table_amount.appendChild(editAmount);
-
-      //addEventlistener for save button
-      button_save.addEventListener("click", () => {
-        if (
-          editAmount.value.trim() === "" ||
-          Number.isNaN(Number(editAmount.value)) ||
-          Number(editAmount.value) <= 0
-        ) {
-          return;
-        } else {
-          table_category.textContent = editExpense.value;
-          table_amount.textContent = editAmount.value;
-          button_save.remove();
-          isEditing = false;
-          calculateTotal();
-        }
-      });
     }
+    //update existing row
+    table_category.textContent = editExpense.value;
+    table_amount.textContent = editAmount.value;
+
+    //remove save button
+    button_save.remove();
+
+    //reset editing state
+    button_edit.disabled = false;
+
+    //recalcualte total and balance;
+    calculateTotal();
   });
 });
 
