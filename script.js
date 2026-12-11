@@ -43,6 +43,7 @@ button_add.addEventListener("click", () => {
   const table_amount = document.createElement("td");
   const button_cancle = document.createElement("button");
   const button_edit = document.createElement("button");
+  const button_save = document.createElement("button");
 
   //show table content
   if (
@@ -57,11 +58,13 @@ button_add.addEventListener("click", () => {
   userAmount.value = "";
   button_cancle.textContent = "Cancle";
   button_edit.textContent = "Edit";
+  button_save.textContent = "Save";
 
   //append table body
   const table_operation = document.createElement("td");
   table_operation.appendChild(button_cancle);
   table_operation.appendChild(button_edit);
+  table_operation.appendChild(button_save);
   transcation_history_body.appendChild(table_row);
   table_row.appendChild(table_category);
   table_row.appendChild(table_amount);
@@ -74,38 +77,56 @@ button_add.addEventListener("click", () => {
     calculateTotal();
   });
 
+  const editExpense = document.createElement("select");
+
+  const option1 = document.createElement("option");
+  option1.value = "education";
+  option1.textContent = "Education";
+
+  const option2 = document.createElement("option");
+  option2.value = "food";
+  option2.textContent = "Food";
+
+  const option3 = document.createElement("option");
+  option3.value = "electricity bill";
+  option3.textContent = "Electricity bill";
+
+  const option4 = document.createElement("option");
+  option4.value = "water bill";
+  option4.textContent = "Water bill";
+
+  const editAmount = document.createElement("input");
+
+  editExpense.append(option1, option2, option3, option4);
+
   //addEventListener for edit button
+  let isEditing = false;
   button_edit.addEventListener("click", () => {
-    const editExpense = document.createElement("select");
+    if (isEditing === true) {
+      return;
+    } else {
+      isEditing = true;
+      editExpense.value = table_category.textContent;
+      editAmount.value = Number(table_amount.textContent);
 
-    const option1 = document.createElement("option");
-    option1.value = "education";
-    option1.textContent = "Education";
+      table_category.textContent = "";
+      table_amount.textContent = "";
 
-    const option2 = document.createElement("option");
-    option2.value = "food";
-    option2.textContent = "Food";
+      table_category.appendChild(editExpense);
+      table_amount.appendChild(editAmount);
 
-    const option3 = document.createElement("option");
-    option3.value = "electricity bill";
-    option3.textContent = "Electricity bill";
-
-    const option4 = document.createElement("option");
-    option4.value = "water bill";
-    option4.textContent = "Water bill";
-
-    const editAmount = document.createElement("input");
-    
-    editExpense.append(option1, option2, option3, option4);
-
-    editExpense.value = table_category.textContent;
-    editAmount.value = table_amount.textContent;
-    
-    table_category.textContent = "";
-    table_amount.textContent = "";
-
-    table_category.appendChild(editExpense);
-    table_amount.appendChild(editAmount);
+      //addEventlistener for save button
+      button_save.addEventListener("click", () => {
+        if (editAmount.value.trim() === "" || Number.isNaN(Number(editAmount.value)) || editAmount.value <= 0) {
+          return;
+        } else {
+          table_category.textContent = editExpense.value;
+          table_amount.textContent = editAmount.value;
+          isEditing = false;
+          calculateTotal();
+        }
+      });
+    }
   });
 });
 
